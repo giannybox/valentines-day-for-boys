@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine's Day ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #4991fc, #6fa8fd);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #654ded;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            position: relative;
+            height: 80px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: absolute;
+        }
+
+        #yesBtn {
+            background-color: #4991fc;
+            color: white;
+            left: 0;
+        }
+
+        #noBtn {
+            background-color: #cccccc;
+            color: black;
+            right: 0;
+        }
+
+        .heart {
+            font-size: 120px;
+            color: rgb(0, 85, 255);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="content">
+    <h1>Vrei să fii partenerul meu de Valentine's Day? 💕</h1>
+    <div class="buttons">
+        <button id="yesBtn">DA</button>
+        <button id="noBtn">NU</button>
+    </div>
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const content = document.getElementById("content");
+
+    let scale = 1;
+
+    noBtn.addEventListener("click", () => {
+        scale += 0.3;
+        yesBtn.style.transform = `scale(${scale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+        content.innerHTML = `<div class="heart">💙</div>
+                             <h1>Știam eu! 😍</h1>`;
+    });
+</script>
+
+</body>
+</html>
